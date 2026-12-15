@@ -1,9 +1,14 @@
+import { existsSync } from 'node:fs';
 import process from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
 
 import { defineConfig, devices } from '@playwright/test';
 
-process.loadEnvFile(fileURLToPath(new URL('../../.env', import.meta.url)));
+const envFile = fileURLToPath(new URL('../../.env', import.meta.url));
+
+if (existsSync(envFile)) {
+  process.loadEnvFile(envFile);
+}
 
 const WEB_URL = 'http://localhost:5173';
 const CI_RETRIES = 2;
