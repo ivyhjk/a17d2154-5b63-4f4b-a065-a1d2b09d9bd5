@@ -1,25 +1,26 @@
 import { ChevronUp } from 'lucide-react';
-import { type FC, useId, useState } from 'react';
+import { type FC, useId } from 'react';
 
 import PendingButton from '../PendingButton.js';
 import useCreatePostForm from './hooks/useCreatePostForm.js';
+import useCreateSectionExpansion from './hooks/useCreateSectionExpansion.js';
 
 const CreatePostForm: FC = () => {
   const form = useCreatePostForm();
   const id = useId();
-  const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const section = useCreateSectionExpansion();
 
   return (
     <section
       className='group sticky bottom-0 border-t border-base-300 bg-base-100 py-4'
-      data-expanded={isExpanded}
+      data-expanded={section.isExpanded}
     >
       <button
         aria-controls={`${id}-form`}
-        aria-expanded={isExpanded}
+        aria-expanded={section.isExpanded}
         className='btn btn-block btn-primary md:hidden'
         onClick={() => {
-          setIsExpanded((current) => !current);
+          section.toggle();
         }}
         type='button'
       >

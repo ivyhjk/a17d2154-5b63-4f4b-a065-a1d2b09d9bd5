@@ -1,5 +1,6 @@
 import useAppDispatch from '../../../hooks/useAppDispatch.js';
 import useAppSelector from '../../../hooks/useAppSelector.js';
+import selectHasNoPosts from '../../../store/selectors/selectHasNoPosts.js';
 import postsSlice from '../../../store/slices/postsSlice.js';
 import selectFilteredPosts from '../selectors/selectFilteredPosts.js';
 import getStatusMessage from '../utils/getStatusMessage.js';
@@ -23,7 +24,7 @@ export default function usePostListStatus(): PostListStatus {
   const isFilterActive = useAppSelector(
     (state) => normalizeSearchTerm(state.posts.searchTerm) !== '',
   );
-  const hasLoaded = loadStatus === 'succeeded';
+  const hasNoPosts = useAppSelector(selectHasNoPosts);
 
   function clearFilter(): void {
     dispatch(postsSlice.actions.setSearchTerm(''));
@@ -32,8 +33,9 @@ export default function usePostListStatus(): PostListStatus {
   return {
     clearFilter,
     hasFailed: loadStatus === 'failed',
-    hasNoPosts: hasLoaded && totalCount === 0,
-    hasNoResults: hasLoaded && totalCount > 0 && filteredCount === 0,
+    hasNoPosts,
+    hasNoResults:
+      loadStatus === 'succeeded' && totalCount > 0 && filteredCount === 0,
     message: getStatusMessage({
       filteredCount,
       isFilterActive,

@@ -367,6 +367,52 @@ describe('posts view create section', () => {
 
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
   });
+
+  it('starts expanded when there are no posts', async () => {
+    respondWith(jsonResponse([]));
+
+    render(createElement(Root, { store: createAppStore() }));
+
+    await screen.findByRole('heading', { name: 'Crea tu primer post' });
+
+    expect(screen.getByRole('button', { name: 'Crear post' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+  });
+
+  it('stays expanded after creating the first post', async () => {
+    const user = userEvent.setup();
+
+    respondWith(jsonResponse([]), jsonResponse(createdPost, 201));
+
+    render(createElement(Root, { store: createAppStore() }));
+
+    await screen.findByRole('heading', { name: 'Crea tu primer post' });
+    await submitCreatePostForm(user);
+    await screen.findByRole('cell', { name: thirdPost.name });
+
+    expect(screen.getByRole('button', { name: 'Crear post' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+  });
+
+  it('collapses when pressing Crear post even if there are no posts', async () => {
+    const user = userEvent.setup();
+
+    respondWith(jsonResponse([]));
+
+    render(createElement(Root, { store: createAppStore() }));
+
+    await screen.findByRole('heading', { name: 'Crea tu primer post' });
+
+    const toggle = screen.getByRole('button', { name: 'Crear post' });
+
+    await user.click(toggle);
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  });
 });
 
 describe('posts view creation', () => {

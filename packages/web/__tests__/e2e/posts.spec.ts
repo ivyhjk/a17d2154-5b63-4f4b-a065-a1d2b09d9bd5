@@ -222,7 +222,10 @@ test.describe('on a small screen', () => {
 
   test('shows and hides the create form when pressing Crear post', async ({
     page,
+    request,
   }) => {
+    // With posts in the list, the create section starts collapsed.
+    await createPostThroughApi(request, uniqueName(firstPost.name));
     await page.goto('/');
 
     const createForm = page.getByRole('form', { name: 'Crear post' });
