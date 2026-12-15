@@ -83,6 +83,15 @@ async function submitCreatePostForm(page: Page, name: string): Promise<Post> {
   return readCreatedPost(await response.json());
 }
 
+async function deletePostFromView(page: Page, name: string): Promise<void> {
+  await page.getByRole('button', { name: `Eliminar ${name}` }).click();
+
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { exact: true, name: 'Eliminar' })
+    .click();
+}
+
 async function applySearch(page: Page, value: string): Promise<void> {
   await page
     .getByRole('textbox', { name: 'Buscar por nombre o descripción' })
@@ -116,7 +125,7 @@ test('requests the full post list once while creating, deleting and filtering', 
 
   const newPost = await submitCreatePostForm(page, uniqueName(secondPost.name));
 
-  await page.getByRole('button', { name: `Eliminar ${newPost.name}` }).click();
+  await deletePostFromView(page, newPost.name);
 
   await expect(postCell(page, newPost.name)).toHaveCount(0);
 
@@ -198,7 +207,7 @@ test('deletes a post', async ({ page, request }) => {
 
   await page.goto('/');
 
-  await page.getByRole('button', { name: `Eliminar ${post.name}` }).click();
+  await deletePostFromView(page, post.name);
 
   await expect(postCell(page, post.name)).toHaveCount(0);
 

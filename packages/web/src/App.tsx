@@ -1,7 +1,7 @@
 import { type FC, useEffect } from 'react';
 
 import CreatePostForm from './components/CreatePostForm/index.js';
-import PostFilter from './components/PostFilter.js';
+import PostFilter from './components/PostFilter/index.js';
 import PostList from './components/PostList/index.js';
 import useAppDispatch from './hooks/useAppDispatch.js';
 import loadPosts from './store/thunks/loadPosts.js';

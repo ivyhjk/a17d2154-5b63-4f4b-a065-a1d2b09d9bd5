@@ -78,6 +78,15 @@ pnpm --filter @app/web exec playwright install chromium
 pnpm test:e2e
 ```
 
+## Commits
+
+Los mensajes de commit siguen la especificación
+[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
+
+```
+<type>[optional scope]: <description>
+```
+
 ## Antes de subir cambios
 
 `pnpm lint`, `pnpm fmt`, `pnpm tsc` y `pnpm test` tienen que pasar sin errores.
