@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { Search } from 'lucide-react';
 import { createElement } from 'react';
 import { describe, expect, it } from 'vitest';
 
@@ -9,7 +10,7 @@ describe('empty state', () => {
     render(
       createElement(EmptyState, {
         description: 'Prueba con otro nombre o descripción.',
-        icon: null,
+        icon: Search,
         title: 'Ningún post coincide con la búsqueda.',
       }),
     );
@@ -29,7 +30,7 @@ describe('empty state', () => {
       createElement(EmptyState, {
         action: createElement('button', { type: 'button' }, 'Quitar filtro'),
         description: 'Prueba con otro nombre o descripción.',
-        icon: null,
+        icon: Search,
         title: 'Ningún post coincide con la búsqueda.',
       }),
     );

@@ -13,6 +13,7 @@ catalogs:
     cors: 2.8.6
     daisyui: 5.8.3
     express: 5.3.0
+    lucide-react: 1.91.0
     prisma: 7.10.1
     react: 19.3.1
     react-dom: 19.3.1

@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { type FC, useId } from 'react';
 
 import usePostFilterForm from './hooks/usePostFilterForm.js';
@@ -46,17 +47,10 @@ const PostFilter: FC = () => {
               }}
               type='button'
             >
-              <svg
+              <X
                 aria-hidden
                 className='size-4'
-                fill='none'
-                stroke='currentColor'
-                strokeLinecap='round'
-                strokeWidth={2}
-                viewBox='0 0 24 24'
-              >
-                <path d='M6 6l12 12M18 6L6 18' />
-              </svg>
+              />
             </button>
           )}
         </div>

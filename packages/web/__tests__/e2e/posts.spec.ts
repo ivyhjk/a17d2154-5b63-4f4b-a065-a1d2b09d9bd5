@@ -216,3 +216,26 @@ test('deletes a post', async ({ page, request }) => {
   await expect(page.getByText('Cargando posts')).toHaveCount(0);
   await expect(postCell(page, post.name)).toHaveCount(0);
 });
+
+test.describe('on a small screen', () => {
+  test.use({ viewport: { height: 667, width: 375 } });
+
+  test('shows and hides the create form when pressing Crear post', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const createForm = page.getByRole('form', { name: 'Crear post' });
+    const toggle = page.getByRole('button', { name: 'Crear post' });
+
+    await expect(createForm).toBeHidden();
+
+    await toggle.click();
+
+    await expect(createForm).toBeVisible();
+
+    await toggle.click();
+
+    await expect(createForm).toBeHidden();
+  });
+});

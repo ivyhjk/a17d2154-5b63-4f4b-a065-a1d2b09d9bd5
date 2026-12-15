@@ -1,3 +1,4 @@
+import { FileText, Search } from 'lucide-react';
 import type { FC } from 'react';
 
 import useAppSelector from '../../hooks/useAppSelector.js';
@@ -17,18 +18,7 @@ const PostList: FC = () => {
         {status.hasNoPosts && (
           <EmptyState
             description='Escribe un nombre y una descripción en el formulario de abajo.'
-            icon={
-              <>
-                <rect
-                  height={18}
-                  rx={2}
-                  width={14}
-                  x={5}
-                  y={3}
-                />
-                <path d='M9 8h6M9 12h6M9 16h3' />
-              </>
-            }
+            icon={FileText}
             title='Crea tu primer post'
           />
         )}
@@ -46,16 +36,7 @@ const PostList: FC = () => {
               </button>
             }
             description='Prueba con otro nombre o descripción.'
-            icon={
-              <>
-                <circle
-                  cx={11}
-                  cy={11}
-                  r={6}
-                />
-                <path d='M20 20l-4.5-4.5' />
-              </>
-            }
+            icon={Search}
             title='Ningún post coincide con la búsqueda.'
           />
         )}

@@ -335,6 +335,40 @@ describe('posts view filter without matches', () => {
   });
 });
 
+describe('posts view create section', () => {
+  it('starts collapsed and controls the create form', async () => {
+    respondWith(jsonResponse(initialPosts));
+
+    await renderLoadedApp();
+
+    const toggle = screen.getByRole('button', { name: 'Crear post' });
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveAttribute(
+      'aria-controls',
+      screen.getByRole('form', { name: 'Crear post' }).id,
+    );
+  });
+
+  it('expands and collapses when pressing Crear post', async () => {
+    const user = userEvent.setup();
+
+    respondWith(jsonResponse(initialPosts));
+
+    await renderLoadedApp();
+
+    const toggle = screen.getByRole('button', { name: 'Crear post' });
+
+    await user.click(toggle);
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+
+    await user.click(toggle);
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  });
+});
+
 describe('posts view creation', () => {
   it('creates a post without requesting the full list again', async () => {
     const user = userEvent.setup();

@@ -236,6 +236,9 @@ catalogs:
     express:
       specifier: 5.3.0
       version: 5.3.0
+    lucide-react:
+      specifier: 1.91.0
+      version: 1.91.0
     prisma:
       specifier: 7.10.1
       version: 7.10.1
@@ -417,6 +420,9 @@ importers:
       daisyui:
         specifier: catalog:prod
         version: 5.8.3
+      lucide-react:
+        specifier: catalog:prod
+        version: 1.91.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: catalog:prod
         version: 19.3.1
@@ -2381,6 +2387,15 @@ packages:
   lru.min@1.1.5:
     resolution: {integrity: sha512-5J9ysMYUpYIg9RF2vJpy9SinEmSviFSe0GyPpCQ4L5QSkLAgeLXlTAOu2ZwWUU5m+0SBl6gUU1R1ZQB3aKypfA==}
     engines: {bun: '>=1.0.0', deno: '>=1.30.0', node: '>=8.0.0'}
+
+  lucide-react@1.91.0:
+    resolution: {integrity: sha512-v8ouIvdloBZ/EMVvyCNvQ9wipkMRlo0XKEotm8cQdquuZOwfhUdh8WFSdCJpejPrFGC6Pjv2PbFajRVH8oZ7Ug==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
 
   lz-string@1.5.0:
     resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
@@ -4647,6 +4662,12 @@ snapshots:
   lru-cache@11.6.0: {}
 
   lru.min@1.1.5: {}
+
+  lucide-react@1.91.0(@types/react@19.3.3)(react@19.3.1):
+    dependencies:
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.3
 
   lz-string@1.5.0: {}
 
