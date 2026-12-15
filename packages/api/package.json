@@ -1,0 +1,38 @@
+{
+  "name": "@app/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "oxnode --watch --env-file-if-exists=../../.env src/server.ts",
+    "postinstall": "prisma generate",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "start": "node --env-file-if-exists=../../.env dist/server.js",
+    "test": "vitest run",
+    "test:integration": "vitest run __tests__/integration",
+    "test:unit": "vitest run __tests__/unit",
+    "tsc": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@app/core": "workspace:*",
+    "@prisma/adapter-pg": "catalog:prod",
+    "@prisma/client": "catalog:prod",
+    "cors": "catalog:prod",
+    "express": "catalog:prod",
+    "prisma": "catalog:prod"
+  },
+  "devDependencies": {
+    "@app/testing": "workspace:*",
+    "@oxc-node/cli": "catalog:build",
+    "@types/cors": "catalog:types",
+    "@types/express": "catalog:types",
+    "@types/node": "catalog:types",
+    "@types/supertest": "catalog:types",
+    "supertest": "catalog:tests",
+    "typescript": "catalog:build",
+    "vitest": "catalog:tests",
+    "vitest-mock-extended": "catalog:tests"
+  }
+}

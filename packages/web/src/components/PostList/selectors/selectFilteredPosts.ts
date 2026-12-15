@@ -1,0 +1,27 @@
+import type { Post } from '@app/core/schemas/postSchema';
+import { createSelector } from '@reduxjs/toolkit';
+
+import type { RootState } from '../../../store/store.js';
+
+// local filter
+const selectFilteredPosts = createSelector(
+  [
+    (state: RootState): Post[] => state.posts.items,
+    (state: RootState): string => state.posts.searchTerm,
+  ],
+  (posts, searchTerm) => {
+    const normalizedFilter = searchTerm.trim().toLowerCase();
+
+    if (normalizedFilter === '') {
+      return posts;
+    }
+
+    return posts.filter(
+      (post) =>
+        post.name.toLowerCase().includes(normalizedFilter) ||
+        post.description.toLowerCase().includes(normalizedFilter),
+    );
+  },
+);
+
+export default selectFilteredPosts;

@@ -1,0 +1,43 @@
+{
+  "name": "@app/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:integration": "vitest run __tests__/integration",
+    "test:unit": "vitest run __tests__/unit",
+    "tsc": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@app/core": "workspace:*",
+    "@reduxjs/toolkit": "catalog:prod",
+    "daisyui": "catalog:prod",
+    "react": "catalog:prod",
+    "react-dom": "catalog:prod",
+    "react-redux": "catalog:prod",
+    "tailwindcss": "catalog:prod",
+    "zod": "catalog:prod"
+  },
+  "devDependencies": {
+    "@app/testing": "workspace:*",
+    "@playwright/test": "catalog:tests",
+    "@tailwindcss/vite": "catalog:build",
+    "@testing-library/dom": "catalog:tests",
+    "@testing-library/jest-dom": "catalog:tests",
+    "@testing-library/react": "catalog:tests",
+    "@testing-library/user-event": "catalog:tests",
+    "@types/node": "catalog:types",
+    "@types/react": "catalog:types",
+    "@types/react-dom": "catalog:types",
+    "@vitejs/plugin-react": "catalog:build",
+    "jsdom": "catalog:tests",
+    "typescript": "catalog:build",
+    "vite": "catalog:build",
+    "vitest": "catalog:tests"
+  }
+}

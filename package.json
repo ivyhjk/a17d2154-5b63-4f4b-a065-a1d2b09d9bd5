@@ -1,0 +1,46 @@
+{
+  "name": "simple-react-redux-web-app-and-express-prisma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple React + Redux web app and Express + Prisma",
+  "keywords": [],
+  "license": "MIT",
+  "author": "Elvis Muñoz <elvis.munoz.f@gmail.com>",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "clean": "git clean -dfqX -- node_modules packages/**/node_modules",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @app/api prisma:migrate",
+    "db:up": "docker compose up -d --wait",
+    "dev": "pnpm db:up && pnpm db:migrate && pnpm --parallel --filter @app/api --filter @app/web dev",
+    "fmt": "oxfmt --check",
+    "fmt:fix": "oxfmt --write",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "prepare": "husky",
+    "test": "pnpm -r test",
+    "test:e2e": "pnpm --filter @app/web test:e2e",
+    "test:integration": "pnpm -r test:integration",
+    "test:unit": "pnpm -r test:unit",
+    "tsc": "pnpm -r tsc && tsc --noEmit"
+  },
+  "devDependencies": {
+    "@pawnary/oxfmt-config": "catalog:lint",
+    "@pawnary/oxlint-config": "catalog:lint",
+    "husky": "catalog:lint",
+    "oxfmt": "catalog:lint",
+    "oxlint": "catalog:lint",
+    "oxlint-tsgolint": "catalog:lint",
+    "typescript": "catalog:build",
+    "vitest": "catalog:tests"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0"
+}

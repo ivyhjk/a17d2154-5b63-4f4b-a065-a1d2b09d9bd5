@@ -1,0 +1,20 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  runtime                = "nodejs"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Post {
+  id          Int    @id @default(autoincrement())
+  name        String
+  description String
+
+  @@map("posts")
+}

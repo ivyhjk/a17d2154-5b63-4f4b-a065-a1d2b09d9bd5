@@ -1,0 +1,25 @@
+{
+  "name": "@app/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./schemas/*": {
+      "types": "./src/schemas/*.ts",
+      "default": "./src/schemas/*.ts"
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:integration": "vitest run __tests__/integration",
+    "test:unit": "vitest run __tests__/unit",
+    "tsc": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "catalog:prod"
+  },
+  "devDependencies": {
+    "typescript": "catalog:build",
+    "vitest": "catalog:tests"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@app/testing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./fixtures/*": {
+      "types": "./src/fixtures/*.ts",
+      "default": "./src/fixtures/*.ts"
+    }
+  },
+  "scripts": {
+    "tsc": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@app/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "catalog:build"
+  }
+}
